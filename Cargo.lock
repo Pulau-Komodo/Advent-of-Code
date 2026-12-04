@@ -75,3 +75,10 @@ version = "0.1.0"
 dependencies = [
  "shared",
 ]
+
+[[package]]
+name = "year_2026"
+version = "0.1.0"
+dependencies = [
+ "shared",
+]

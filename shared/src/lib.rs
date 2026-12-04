@@ -32,7 +32,7 @@ pub use range::Range;
 pub use range_set::{RangeDoubleExclusive, RangeInclusiveSet, RangeSet};
 pub use small_map::SmallMap;
 pub use small_set::SmallSet;
-pub use top::IteratorTop;
+pub use top::{IteratorTop, IteratorTopBy};
 pub use vectors::{Vec2, Vec3};
 
 /// Prints a line with the passed value, and returns true. For debugging big boolean chains.
