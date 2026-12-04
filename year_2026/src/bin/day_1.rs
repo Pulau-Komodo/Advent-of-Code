@@ -17,7 +17,7 @@ fn get_answer_1(input: &str) -> u32 {
 }
 
 fn get_answer_2(input: &str) -> u32 {
-		let mut map = SmallMap::new();
+	let mut map = SmallMap::new();
 	for line in input.lines() {
 		*map.get_mut_or_insert(line, 0) += 1;
 	}
