@@ -24,13 +24,13 @@ fn barcode_cost(barcode: &[u8]) -> u32 {
 }
 
 fn test_cost(barcode: &[u8], cost: usize) -> bool {
-	let mut locked = vec![b'?'; cost];
-	for chunk in barcode.chunks(cost) {
-		for (new_byte, locked_byte) in chunk.iter().zip(&mut locked) {
-			match (new_byte, locked_byte) {
-				(b'?', _) => continue,
-				(a, b) if a == b => continue,
-				(byte, locked @ b'?') => *locked = *byte,
+	for place_in_chunk in 0..cost {
+		let mut byte = None::<u8>;
+		for new_byte in barcode.iter().skip(place_in_chunk).step_by(cost).copied() {
+			match (byte, new_byte) {
+				(_, b'?') => continue,
+				(Some(a), b) if a == b => continue,
+				(None, b) => byte = Some(b),
 				_ => return false,
 			}
 		}
